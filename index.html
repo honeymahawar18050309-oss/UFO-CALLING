@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UFO Control System 👽</title>
+
+<style>
+/* ================= BASE ================= */
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:#000;
+    font-family:monospace;
+    color:#00ff88;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ================= STARS ================= */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:#00ff88;
+    border-radius:50%;
+    opacity:.7;
+}
+
+/* ================= BIG UFO ================= */
+.ufo-big{
+    position:absolute;
+    width:500px;
+    height:200px;
+    background:radial-gradient(circle,#00ff88,#003322);
+    border-radius:50%;
+    top:40%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 120px #00ff88;
+    animation:fly 10s linear infinite;
+    opacity:.25;
+}
+
+/* flying animation */
+@keyframes fly{
+    0%{transform:translate(-50%,-50%) rotate(0deg)}
+    100%{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+/* ================= CONSOLE ================= */
+.console{
+    position:relative;
+    z-index:5;
+    text-align:center;
+}
+
+/* ================= BUTTONS ================= */
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(2,150px);
+    gap:18px;
+    margin-top:30px;
+}
+
+button{
+    padding:14px;
+    background:transparent;
+    border:2px solid #00ff88;
+    color:#00ff88;
+    font-size:14px;
+    border-radius:10px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00ff88;
+    color:black;
+    box-shadow:0 0 15px #00ff88;
+    transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO FILES -->
+<audio id="a1" src="magic1.mp3"></audio>
+<audio id="a2" src="magic2.mp3"></audio>
+<audio id="a3" src="magic3.mp3"></audio>
+<audio id="a4" src="magic4.mp3"></audio>
+
+<!-- BIG UFO BACKGROUND -->
+<div class="ufo-big"></div>
+
+<div class="console">
+    <h2>> UFO HOVER CONTROL SYSTEM_</h2>
+
+    <div class="buttons">
+        <button onmouseenter="play('a1')">📡 Send Signal</button>
+        <button onmouseenter="play('a2')">🔔 Radar Scan</button>
+        <button onmouseenter="play('a3')">👽 Call Alien</button>
+        <button onmouseenter="play('a4')">🚀 Launch Ship</button>
+    </div>
+</div>
+
+<script>
+/* ⭐ stars */
+for(let i=0;i<180;i++){
+    const s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    document.body.appendChild(s);
+}
+
+/* 🔊 hover sound play */
+function play(id){
+    const a=document.getElementById(id);
+    a.currentTime=0;
+    a.play();
+}
+</script>
+
+</body>
+</html>
